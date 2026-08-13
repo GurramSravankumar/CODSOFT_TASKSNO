@@ -1,0 +1,65 @@
+openapi: 3.0.0
+info:
+  title: Online Quiz API
+  version: 1.0.0
+servers:
+  - url: http://localhost:5004/api
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /users/register:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+  /users/login:
+    post:
+      summary: Authenticate user
+      responses:
+        '200':
+          description: JWT token explicitly returned
+  /quizzes:
+    post:
+      summary: Create quiz
+      security:
+        - bearerAuth: []
+    get:
+      summary: Get all quizzes
+  /results/submit:
+    post:
+      summary: Submit a quiz attempt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                quizId:
+                  type: string
+                userId:
+                  type: string
+                answers:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      questionId:
+                        type: string
+                      selectedOptionIndex:
+                        type: integer
